@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBB Combat Box Visualiser</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<button class="btn mobile-ui-toggle" id="mobileUIToggle">Toggle Mobile UI</button>
+<h1>BBB Combat Box Visualiser</h1>
+<p class="subtitle">Draw hurtboxes and pushboxes on your sprite frames - exports Phaser-ready config</p>
+
+<div class="persist-bar">
+  <button class="btn save" id="saveProjectBtn">Save Project</button>
+  <button class="btn save" id="loadProjectBtn">Load Project</button>
+  <input type="file" id="loadProjectInput" accept=".json" hidden>
+  <button class="btn restore" id="importConfigBtn">Import Box Config</button>
+  <input type="file" id="importConfigInput" accept=".js,.json,.txt" hidden>
+  <button class="btn restore" id="restoreSessionBtn" style="display:none">Restore Last Session</button>
+  <span class="status-msg" id="statusMsg">Saved in this browser automatically</span>
+  <span class="autosave-note">Your work is autosaved as you go</span>
+</div>
+
+<div class="dropzone" id="dropzone">
+  <strong>Drop your spritesheet here</strong>
+  <p>Or click to choose a PNG file</p>
+  <input type="file" id="fileInput" accept="image/*" hidden>
+</div>
+
+<div class="setup-row" id="setupRow">
+  <div class="control-group"><label>Frame width (px)</label><input type="number" id="frameW" value="101" min="1"></div>
+  <div class="control-group"><label>Frame height (px)</label><input type="number" id="frameH" value="101" min="1"></div>
+  <button class="btn primary" id="sliceBtn">Slice into frames</button>
+</div>
+
+<div class="main-ui" id="mainUI">
+  <div class="toolbar">
+    <span class="toolbar-label">Draw:</span>
+    <button class="btn active-hitbox" id="toolHitbox">Hurtbox (red)</button>
+    <button class="btn" id="toolPushbox">Pushbox (blue)</button>
+    <button class="btn" id="toolAttackbox">Attack Box</button>
+    <div class="toolbar-sep"></div>
+    <span class="toolbar-label">View:</span>
+    <button class="btn" id="onionToggle">Onion skin</button>
+    <button class="btn" id="mirrorToggle">Mirror</button>
+    <div class="toolbar-sep"></div>
+    <button class="btn" id="undoBtn" disabled title="Ctrl+Z">Undo</button>
+    <button class="btn" id="redoBtn" disabled title="Ctrl+Y">Redo</button>
+    <div class="toolbar-sep"></div>
+    <span class="toolbar-label">Frame:</span>
+    <button class="btn" id="clearFrame">Clear this frame</button>
+    <button class="btn danger desktop-only" id="clearAll">Clear all</button>
+    <button class="btn danger mobile-only" id="clearCanvas">Clear Canvas</button>
+  </div>
+  <div class="toolbar" style="margin-top:4px">
+    <span class="toolbar-label">Copy:</span>
+    <button class="btn clip" id="copyHitbox">Copy Hurtbox</button>
+    <button class="btn clip" id="copyPushbox">Copy Pushbox</button>
+    <button class="btn clip" id="copyBoth">Copy Both</button>
+    <button class="btn clip" id="copyAttackbox">Copy Attack Box</button>
+    <div class="toolbar-sep"></div>
+    <span class="toolbar-label">Paste:</span>
+    <button class="btn clip" id="pasteHere">Paste</button>
+    <button class="btn clip" id="pasteNext">Paste to Next Frame</button>
+  </div>
+  <div class="range-panel">
+    <div class="control-group"><label>Start frame</label><input type="number" id="rangeStart" value="0" min="0"></div>
+    <div class="control-group"><label>End frame</label><input type="number" id="rangeEnd" value="0" min="0"></div>
+    <div class="range-actions">
+      <button class="btn clip" id="applyHitboxRange">Apply Hurtbox to Range</button>
+      <button class="btn clip" id="applyPushboxRange">Apply Pushbox to Range</button>
+      <button class="btn clip" id="applyBothRange">Apply Both to Range</button>
+      <button class="btn clip" id="applyAttackboxRange">Apply Attack Box to Range</button>
+      <button class="btn danger" id="clearHitboxRange">Clear Hurtboxes in Range</button>
+      <button class="btn danger" id="clearPushboxRange">Clear Pushboxes in Range</button>
+      <button class="btn danger" id="clearBothRange">Clear Both in Range</button>
+      <button class="btn danger" id="clearAttackboxRange">Clear Attack Boxes in Range</button>
+    </div>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="border-color:#ff4444;background:rgba(255,68,68,.2)"></div>Hurtbox</div>
+    <div class="legend-item"><div class="legend-dot" style="border-color:#00aaee;background:rgba(0,170,238,.2)"></div>Pushbox</div>
+    <div class="legend-item"><div class="legend-dot" style="border-color:#ffaa00;background:rgba(255,170,0,.2)"></div>Attack Box</div>
+    <div class="legend-item"><div class="legend-dot" style="border-color:#6666ff;background:rgba(102,102,255,.2)"></div>Previous frame</div>
+  </div>
+  <div class="canvas-wrap"><canvas id="onionCanvas"></canvas><canvas id="spriteCanvas"></canvas></div>
+  <p class="hint">Click a box to select it. Drag to move, drag a corner to resize, or drag empty space to draw a new one.</p>
+  <p class="shortcut-hint">Shortcuts: A/D change frame, 1/2/3 switch tools, arrows move, C/V copy-paste</p>
+  <div class="frame-strip" id="frameStrip"></div>
+  <div class="stats-row" id="statsRow"></div>
+  <div class="section-divider"></div>
+  <div class="box-actions">
+    <button class="btn primary" id="exportBtn">Export Phaser config</button>
+    <button class="btn" id="copyBtn">Copy to clipboard</button>
+    <span class="copy-success" id="copySuccess">Copied</span>
+  </div>
+  <div class="export-box" id="exportBox"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
